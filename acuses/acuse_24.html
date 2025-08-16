@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Acuse de Registro - Folio 24</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            margin: 20px; 
+            line-height: 1.6;
+        }
+        .header { 
+            text-align: center; 
+            margin-bottom: 20px; 
+        }
+        .logo { 
+            max-width: 150px; 
+            height: auto;
+        }
+        .acuse { 
+            border: 2px solid #000; 
+            padding: 20px; 
+            margin-top: 20px;
+        }
+        .datos { 
+            margin-top: 15px; 
+        }
+        .credenciales { 
+            background-color: #f5f5f5; 
+            padding: 15px; 
+            margin: 15px 0;
+        }
+        .footer { 
+            margin-top: 30px; 
+            font-size: 12px; 
+            text-align: center;
+        }
+        .folio { 
+            float: right; 
+            font-weight: bold; 
+        }
+        .botones { 
+            margin-top: 20px; 
+            text-align: center;
+        }
+        .botones button {
+            margin: 0 10px;
+            padding: 8px 15px;
+            cursor: pointer;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .print-btn {
+            background-color: #4CAF50;
+            color: white;
+        }
+        .whatsapp-btn {
+            background-color: #25D366;
+            color: white;
+        }
+        .edit-btn {
+            background-color: #2196F3;
+            color: white;
+        }
+        .new-btn {
+            background-color: #FF9800;
+            color: white;
+        }
+        
+        @media print {
+            .botones { display: none; }
+            body { margin: 0; padding: 0; }
+            .acuse { border: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class='header'>
+        <img src='logo_ayuntamiento.png' class='logo' alt='Logo Ayuntamiento'>
+        <h2>Acuse - Mi Llave MX</h2>
+    </div>
+    
+    <div class='acuse'>
+        <div class='folio'>Folio: 24</div>
+        <h3>Acuse de Registro de Credenciales Digitales</h3>
+        
+        <div class='datos'>
+            <p><strong>Nombre:</strong> VLADIMIR SELENSKI POOT</p>
+            <p><strong>CURP:</strong> VAMN900401HQRZYM69</p>
+            <p><strong>Teléfono:</strong> 9971148260</p>
+            <p><strong>Fecha de Registro:</strong> 15/08/2025 21:52:43</p>
+        </div>
+        
+        <div class='credenciales'>
+            <h4>Credenciales de Correo Electrónico</h4>
+            <p><strong>Correo:</strong> vladimirs900401@gmail.com</p>
+            <p><strong>Contraseña:</strong> VAMN_900401</p>
+            
+            <h4>Credenciales LlaveMX</h4>
+            <p><strong>Usuario:</strong> vladimirs900401@gmail.com</p>
+            <p><strong>Contraseña:</strong> VAMN_900401</p>
+        </div>
+        
+        <div class='botones'>
+            <button class='print-btn' onclick='window.print()'>Imprimir Acuse</button>
+            <button class='new-btn' onclick='window.location.href="../registro.php"'>Nuevo Registro</button>
+            <button class='edit-btn' onclick='window.location.href="../editar.php?folio=24"'>Editar Registro</button>
+            <button class='whatsapp-btn' onclick='shareOnWhatsApp()'>Enviar por WhatsApp</button>
+        </div>
+        
+        <div class='footer'>
+            <p>Direccion de Informatica, Av. Principal a lado de los cajeros BBVA | Mas informacion 9971668384</p>
+            <p>Lunes a Viernes de 8:00 a 16:00 hrs</p>
+            <p>En caso de perder este acuse, puede solicitar una reimpresión presentando su CURP</p>
+        </div>
+    </div>
+
+    <script>
+        function shareOnWhatsApp() {
+            // Limpiar número de teléfono (eliminar todo excepto dígitos)
+            const phone = '9971148260'.replace(/\D/g, '');
+            
+            // Mensaje predefinido (ya codificado para URL)
+            const msg = `%F0%9F%93%84%20%2AAcuse%20de%20Registro%20-%20Acuse%20-%20Mi%20Llave%20MX%2A%0A%0A%F0%9F%94%B9%20%2AFolio%3A%2A%2024%0A%F0%9F%91%A4%20%2ANombre%3A%2A%20VLADIMIR%20SELENSKI%20POOT%0A%F0%9F%93%85%20%2AFecha%20de%20Registro%3A%2A%2015%2F08%2F2025%2021%3A52%3A43%0A%0A%F0%9F%94%91%20%2ACredenciales%20LlaveMX%3A%2A%0A%F0%9F%91%A4%20Usuario%3A%20vladimirs900401%40gmail.com%0A%0A%E2%84%B9%EF%B8%8F%20%2AInformaci%C3%B3n%20Adicional%3A%2A%0A%F0%9F%93%8D%20Direccion%20de%20Informatica%2C%20Av.%20Principal%20a%20lado%20de%20los%20cajeros%20BBVA%0A%F0%9F%93%9E%20Mas%20informacion%209971668384%0A%F0%9F%95%92%20Lunes%20a%20Viernes%20de%208%3A00%20a%2016%3A00%20hrs%0A%0A%2ANota%3A%2A%20La%20contrase%C3%B1a%20se%20proporciona%20%C3%BAnicamente%20en%20el%20acuse%20impreso%20por%20seguridad.`;
+            
+            // Construir enlace de WhatsApp
+            let url;
+            if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+                // Para dispositivos móviles
+                url = `https://wa.me/?text=`;
+            } else {
+                // Para escritorio
+                url = `https://web.whatsapp.com/send?phone=&text=`;
+            }
+            
+            // Abrir en nueva pestaña
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>

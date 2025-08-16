@@ -1,0 +1,64 @@
+
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <title>Acuse de Registro</title>
+        <style>
+            body { font-family: Arial, sans-serif; margin: 20px; }
+            .header { text-align: center; margin-bottom: 20px; }
+            .logo { max-width: 150px; }
+            .acuse { border: 2px solid #000; padding: 20px; margin-top: 20px; }
+            .datos { margin-top: 15px; }
+            .credenciales { background-color: #f5f5f5; padding: 15px; margin: 15px 0; }
+            .footer { margin-top: 30px; font-size: 12px; text-align: center; }
+            .folio { float: right; font-weight: bold; }
+            .botones { margin-top: 20px; text-align: center; }
+            .botones button { margin: 0 10px; padding: 8px 15px; cursor: pointer; }
+        </style>
+        <script>
+            function imprimirAcuse() {
+                window.print();
+            }
+        </script>
+    </head>
+    <body>
+        <div class='header'>
+            <img src='logo_ayuntamiento.png' class='logo' alt='Logo Ayuntamiento'>
+            <h2>José María Morelos</h2>
+        </div>
+        
+        <div class='acuse'>
+            <div class='folio'>Folio: 13</div>
+            <h3>Acuse de Registro de Credenciales Digitales</h3>
+            
+            <div class='datos'>
+                <p><strong>Nombre:</strong> CANDELARIA JIMENEZ ORTIZ</p>
+                <p><strong>CURP:</strong> VAMN900401HQRZYM05</p>
+                <p><strong>Teléfono:</strong> 9971231348</p>
+                <p><strong>Fecha de Registro:</strong> 15/08/2025 19:36:33</p>
+            </div>
+            
+            <div class='credenciales'>
+                <h4>Credenciales de Correo Electrónico</h4>
+                <p><strong>Correo:</strong> candelariaj900401@gmail.com</p>
+                <p><strong>Contraseña:</strong> VAMN_900401</p>
+                
+                <h4>Credenciales LlaveMX</h4>
+                <p><strong>Usuario:</strong> candelariaj900401@gmail.com</p>
+                <p><strong>Contraseña:</strong> VAMN_900401</p>
+            </div>
+            
+            <div class='botones'>
+                <button onclick='imprimirAcuse()'>Imprimir Acuse</button>
+                <button onclick='window.location.href="../registro.php"'>Nuevo Registro</button>
+                <button onclick='window.location.href="../editar.php?folio=13"'>Editar Registro</button>
+            </div>
+            
+            <div class='footer'>
+                <p>Dirección de Informática, Av. Principal a lado de los cajeros BBVA | 9971668384</p>
+                <p>Lunes a Viernes de 8:00 a 16:00 hrs</p>
+                <p>En caso de perder este acuse, puede solicitar una reimpresion presentando su INE</p>
+            </div>
+        </div>
+    </body>
+    </html>

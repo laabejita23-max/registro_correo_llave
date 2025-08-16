@@ -1,0 +1,83 @@
+
+    <!DOCTYPE html>
+    <html lang='es'>
+    <head>
+    <meta charset='UTF-8'>
+        <title>Acuse de Registro</title>
+        <style>
+            body { font-family: Arial, sans-serif; margin: 20px; }
+            .header { text-align: center; margin-bottom: 20px; }
+            .logo { max-width: 150px; }
+            .acuse { border: 2px solid #000; padding: 20px; margin-top: 20px; }
+            .datos { margin-top: 15px; }
+            .credenciales { background-color: #f5f5f5; padding: 15px; margin: 15px 0; }
+            .footer { margin-top: 30px; font-size: 12px; text-align: center; }
+            .folio { float: right; font-weight: bold; }
+            .botones { margin-top: 20px; text-align: center; }
+            .botones button { margin: 0 10px; padding: 8px 15px; cursor: pointer; }
+             /* Estilos para impresión */
+        @media print {
+            /* Eliminar márgenes y encabezados/pies de página */
+            @page { margin: 0; size: auto; }
+            body { margin: 1.6cm; }
+            
+            /* Ocultar elementos no deseados */
+            .no-print, .print-footer, .botones { 
+                display: none !important; 
+            }
+            
+            /* Evitar saltos de página dentro del acuse */
+            .acuse { page-break-inside: avoid; }
+        }
+        </style>
+        <script>
+            function imprimirAcuse() {
+                window.print();
+            }
+        </script>
+    </head>
+    <body>
+        <div class='header'>
+            <img src='logo_ayuntamiento.png' class='logo' alt='Logo Ayuntamiento'>
+            <h2>Acuse - Mi Llave MX</h2>
+        </div>
+        
+        <div class='acuse'>
+            <div class='folio'>Folio: 21</div>
+            <h3>Acuse de Registro de Credenciales Digitales</h3>
+            
+            <div class='datos'>
+                <p><strong>Nombre:</strong> GERARDO CAUICH CEN</p>
+                <p><strong>CURP:</strong> CAGL970509MQRSLZ11</p>
+                <p><strong>Teléfono:</strong> 9971231348</p>
+                <p><strong>Fecha de Registro:</strong> 15/08/2025 21:27:24</p>
+            </div>
+            
+            <div class='credenciales'>
+                <h4>Credenciales de Correo Electrónico</h4>
+                <p><strong>Correo:</strong> gerar123@gmail.com</p>
+                <p><strong>Contraseña:</strong> DIFINIDO_POR_EL_USUARIO</p>
+                
+                <h4>Credenciales LlaveMX</h4>
+                <p><strong>Usuario:</strong> gerar123@gmail.com</p>
+                <p><strong>Contraseña:</strong> CAGL_970509</p>
+            </div>
+            
+            <div class='botones'>
+                <button onclick='imprimirAcuse()'>Imprimir Acuse</button>
+                <button onclick='window.location.href="../registro.php"'>Nuevo Registro</button>
+                <button onclick='window.location.href="../editar.php?folio=21"'>Editar Registro</button>
+            </div>
+            
+            <div class='footer'>
+                <p>Direccion de Informatica, Av. Principal a lado de los cajeros BBVA | Mas informacion 9971668384</p>
+                <p>Lunes a Viernes de 8:00 a 16:00 hrs</p>
+                <p>En caso de perder este acuse, puede solicitar una reimpresion presentando su INE</p>
+            </div>
+        </div>
+        <!-- Este div contendría la URL que no quieres mostrar -->
+    <div class='print-footer' style='display:none;'>
+        localhost/registro/acuses/acuse_21.html
+    </div>
+    </body>
+    </html>
